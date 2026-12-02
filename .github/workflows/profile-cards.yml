@@ -27,7 +27,7 @@ jobs:
 
       - name: Generate stats & top-langs SVGs
         env:
-          PAT_1: ${{ secrets.GITHUB_TOKEN }}
+          PAT_1: ${{ secrets.STATS_TOKEN }}
         run: |
           mkdir -p profile-stats
           node --input-type=module -e '
