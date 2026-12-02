@@ -51,8 +51,8 @@ Computer Science Student specializing in **Agentic AI Systems**, **RAG Architect
 ### 📊 GitHub Activity
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=MohamedElmengah&show_icons=true&theme=tokyonight&hide_border=true&bg_color=1a1b26&title_color=ff9e64&icon_color=7aa2f7" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MohamedElmengah&layout=compact&theme=tokyonight&hide_border=true&bg_color=1a1b26&title_color=ff9e64" />
+  <img height="165" src="./profile-summary-card-output/tokyonight/3-stats.svg" />
+  <img height="165" src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" />
 </div>
 
 <br/>
