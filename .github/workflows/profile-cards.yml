@@ -1,25 +1,76 @@
-name: GitHub-Profile-Summary-Cards
+﻿name: GitHub-Profile-Stats
 
 on:
   schedule:
-    - cron: "0 0 * * *" # بيتحدث تلقائياً كل يوم
-  workflow_dispatch:     # عشان تقدر تشغله يدوياً في أي وقت
+    - cron: "0 0 * * *"
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: generate-github-profile-summary-cards
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@v4
-      - uses: vn7n24fzkq/github-profile-summary-cards@release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v4
         with:
-          USERNAME: ${{ github.repository_owner }}
-          BRANCH_NAME: "main"
-          TIME_ZONE: "Africa/Cairo"
-          THEME: "tokyonight"
-          AUTO_PUSH: true
+          node-version: 20
+
+      - name: Clone github-readme-stats
+        run: git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
+
+      - name: Install dependencies
+        working-directory: /tmp/grs
+        run: npm install --omit=dev
+
+      - name: Generate stats & top-langs SVGs
+        env:
+          PAT_1: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p profile-stats
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import statsHandler from "/tmp/grs/api/index.js";
+            import langsHandler from "/tmp/grs/api/top-langs.js";
+
+            const render = (handler, query) =>
+              new Promise((resolve) => {
+                const res = {
+                  setHeader() {},
+                  status() { return this; },
+                  send(body) { resolve(body); },
+                };
+                handler({ query }, res);
+              });
+
+            const statsSvg = await render(statsHandler, {
+              username: "MohamedElmengah",
+              show_icons: "true",
+              theme: "tokyonight",
+              hide_border: "true",
+              bg_color: "1a1b26",
+              title_color: "ff9e64",
+              icon_color: "7aa2f7",
+            });
+            fs.writeFileSync("profile-stats/stats.svg", statsSvg);
+
+            const langsSvg = await render(langsHandler, {
+              username: "MohamedElmengah",
+              layout: "compact",
+              theme: "tokyonight",
+              hide_border: "true",
+              bg_color: "1a1b26",
+              title_color: "ff9e64",
+            });
+            fs.writeFileSync("profile-stats/top-langs.svg", langsSvg);
+          '
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-stats/
+          git diff --staged --quiet || git commit -m "Update GitHub stats SVGs"
+          git push

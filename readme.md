@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
   <img src="./banner.svg" alt="Mohamed Elmengah's Late-Night AI Workspace" width="100%" />
 </div>
 
@@ -51,8 +51,8 @@ Computer Science Student specializing in **Agentic AI Systems**, **RAG Architect
 ### 📊 GitHub Activity
 
 <div align="center">
-  <img height="165" src="./profile-summary-card-output/tokyonight/3-stats.svg" />
-  <img height="165" src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" />
+  <img height="165" src="./profile-stats/stats.svg" />
+  <img height="165" src="./profile-stats/top-langs.svg" />
 </div>
 
 <br/>
